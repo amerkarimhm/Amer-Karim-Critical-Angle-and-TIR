@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — الزاوية الحرجة والانعكاس الكلي</title>
+<style>
+  :root{--bg:#0f1720;--card:#16222e;--line:#27394a;--ink:#e8eef4;--dim:#9db0c2;--ok:#3ddc97;--bad:#ff6b6b;--accent:#4aa8ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.7;padding:20px 14px 60px}
+  header{max-width:900px;margin:0 auto 22px}
+  h1{font-size:1.5rem;margin:0 0 6px}
+  .sub{color:var(--dim);font-size:.95rem;margin:0}
+  main{max-width:900px;margin:0 auto;display:grid;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{font-size:1.1rem;margin:0 0 4px}
+  .hint{color:var(--dim);font-size:.88rem;margin:0 0 14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media(max-width:640px){.row,.row3{grid-template-columns:1fr}}
+  label{display:block;font-size:.9rem;color:var(--dim);margin-bottom:5px}
+  input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c141c;color:var(--ink);font-size:1rem;font-family:inherit}
+  input.ltr{direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace}
+  button{margin-top:14px;padding:10px 22px;border:0;border-radius:10px;background:var(--accent);color:#04121f;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit}
+  button.ghost{background:#2f4a63;color:var(--ink)}
+  .out{margin-top:14px;font-size:.98rem}
+  .out table{width:100%;border-collapse:collapse}
+  .out td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}
+  .out td:first-child{color:var(--dim);width:48%}
+  .verdict{font-weight:700;padding:10px 14px;border-radius:10px;display:block;margin-bottom:10px}
+  .verdict.ok{background:rgba(61,220,151,.12);color:var(--ok);border:1px solid rgba(61,220,151,.35)}
+  .verdict.bad{background:rgba(255,107,107,.12);color:var(--bad);border:1px solid rgba(255,107,107,.35)}
+  .err{color:var(--bad)}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Consolas","Courier New",monospace}
+  code{background:#0c141c;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-family:"Consolas","Courier New",monospace;font-size:.9em;direction:ltr;unicode-bidi:isolate;display:inline-block}
+  footer{max-width:900px;margin:26px auto 0;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>الزاوية الحرجة والانعكاس الكلي</h1>
+  <p class="sub">الزاوية الحرجة عند حد فاصل، وهل الشعاع يخرج أم يرتد داخل الوسط، ومعامل الانكسار من السرعة أو من العمق الحقيقي والظاهري، والزاوية التي يقبلها ليف ضوئي. كل رقم على الصفحة يخرج من <code>lib.js</code>، وهو نفس الملف الذي يشغّل الاختبارات.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>١) الزاوية الحرجة</h2>
+    <p class="hint">مثال: من الزجاج <code>1.5</code> إلى الهواء <code>1.0</code>. لو الوسط الأول أقل كثافة ضوئية مفيش زاوية حرجة، والصفحة تقول كده.</p>
+    <div class="row">
+      <div><label for="n1">معامل انكسار الوسط الأول</label><input id="n1" class="ltr" value="1.5" autocomplete="off"></div>
+      <div><label for="n2">معامل انكسار الوسط الثاني</label><input id="n2" class="ltr" value="1.0" autocomplete="off"></div>
+    </div>
+    <button id="btnCrit" type="button">احسب الزاوية الحرجة</button>
+    <div class="out" id="critout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢) شعاع على حد فاصل</h2>
+    <p class="hint">مثال: زاوية سقوط <code>30</code> درجة من الزجاج إلى الهواء، ثم جرّب <code>45</code> لترى الانعكاس الكلي.</p>
+    <div class="row3">
+      <div><label for="a1">معامل انكسار الأول</label><input id="a1" class="ltr" value="1.5" autocomplete="off"></div>
+      <div><label for="a2">معامل انكسار الثاني</label><input id="a2" class="ltr" value="1.0" autocomplete="off"></div>
+      <div><label for="inc">زاوية السقوط (درجة)</label><input id="inc" class="ltr" value="30" autocomplete="off"></div>
+    </div>
+    <button id="btnRay" type="button">احسب مسار الشعاع</button>
+    <div class="out" id="rayout"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣) معامل الانكسار</h2>
+    <p class="hint">من السرعة داخل الوسط، أو من العمق الحقيقي والعمق الظاهري.</p>
+    <div class="row">
+      <div><label for="spd">السرعة في الوسط (m/s)</label><input id="spd" class="ltr" value="2e8" autocomplete="off"></div>
+      <div><label for="rd">العمق الحقيقي (m)</label><input id="rd" class="ltr" value="12" autocomplete="off"></div>
+    </div>
+    <div class="row">
+      <div><label for="ad">العمق الظاهري (m)</label><input id="ad" class="ltr" value="9" autocomplete="off"></div>
+      <div></div>
+    </div>
+    <button id="btnSpeed" type="button">من السرعة</button>
+    <button id="btnDepth" type="button" class="ghost">من العمق</button>
+    <div class="out" id="nouth"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤) ليف ضوئي</h2>
+    <p class="hint">مثال: قلب <code>1.5</code> وغلاف <code>1.45</code>.</p>
+    <div class="row">
+      <div><label for="core">معامل انكسار القلب</label><input id="core" class="ltr" value="1.5" autocomplete="off"></div>
+      <div><label for="clad">معامل انكسار الغلاف</label><input id="clad" class="ltr" value="1.45" autocomplete="off"></div>
+    </div>
+    <button id="btnFibre" type="button">احسب زاوية القبول</button>
+    <div class="out" id="fibreout"></div>
+  </section>
+</main>
+<footer>Amer Karim — أداة الزاوية الحرجة والانعكاس الكلي للثانوية العامة. سرعة الضوء في الفراغ 299792458 متر لكل ثانية.</footer>
+<script src="lib.js"></script>
+<script>
+(function () {
+  'use strict';
+  var A = window.CriticalAngle;
+
+  function ltr(t) { return '<span class="ltr">' + t + '</span>'; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function row(label, value) { return '<tr><td>' + label + '</td><td>' + value + '</td></tr>'; }
+  function fail(id, e) { document.getElementById(id).innerHTML = '<span class="err">' + esc(e.message || e) + '</span>'; }
+  function val(id) { return document.getElementById(id).value; }
+  function f(x, d) { return Number(x).toFixed(d === undefined ? 2 : d); }
+
+  function runCrit() {
+    try {
+      var c = A.criticalAngle(val('n1'), val('n2'));
+      var head = c.exists
+        ? '<span class="verdict ok">' + esc(c.message) + '</span>'
+        : '<span class="verdict bad">' + esc(c.message) + '</span>';
+      document.getElementById('critout').innerHTML = head + '<table>' +
+        row('الوسط الأول', ltr(f(c.n1, 3))) +
+        row('الوسط الثاني', ltr(f(c.n2, 3))) +
+        row('الزاوية الحرجة', c.exists ? ltr(f(c.angleDeg, 2) + ' °') : 'لا توجد') +
+        row('جيب الزاوية الحرجة', c.exists ? ltr(f(c.sine, 4)) : 'لا يوجد') +
+        '</table>';
+    } catch (e) { fail('critout', e); }
+  }
+
+  function runRay() {
+    try {
+      var r = A.refract({ n1: val('a1'), n2: val('a2'), incidenceDeg: val('inc') });
+      var head = r.totalInternalReflection
+        ? '<span class="verdict bad">' + esc(r.message) + '</span>'
+        : '<span class="verdict ok">' + esc(r.message) + '</span>';
+      document.getElementById('rayout').innerHTML = head + '<table>' +
+        row('زاوية السقوط', ltr(f(r.incidenceDeg, 2) + ' °')) +
+        row('الزاوية الحرجة', r.criticalAngleDeg === null ? 'لا توجد' : ltr(f(r.criticalAngleDeg, 2) + ' °')) +
+        row('زاوية الانكسار', r.refractionDeg === null ? 'لا يوجد انكسار' : ltr(f(r.refractionDeg, 2) + ' °')) +
+        row('زاوية الانحراف', r.deviationDeg === null ? 'لا ينطبق' : ltr(f(r.deviationDeg, 2) + ' °')) +
+        row('انعكاس كلي داخلي', r.totalInternalReflection ? 'نعم' : 'لا') +
+        '</table>';
+    } catch (e) { fail('rayout', e); }
+  }
+
+  function runSpeed() {
+    try {
+      var n = A.indexFromSpeed(val('spd'));
+      document.getElementById('nouth').innerHTML = '<table>' +
+        row('معامل الانكسار من السرعة', ltr(f(n, 4))) +
+        row('السرعة في الوسط', ltr(val('spd') + ' m/s')) +
+        '</table>';
+    } catch (e) { fail('nouth', e); }
+  }
+
+  function runDepth() {
+    try {
+      var n = A.indexFromDepth(val('rd'), val('ad'));
+      document.getElementById('nouth').innerHTML = '<table>' +
+        row('معامل الانكسار من العمق', ltr(f(n, 4))) +
+        row('العمق الحقيقي', ltr(f(val('rd'), 2) + ' m')) +
+        row('العمق الظاهري', ltr(f(val('ad'), 2) + ' m')) +
+        '</table>';
+    } catch (e) { fail('nouth', e); }
+  }
+
+  function runFibre() {
+    try {
+      var r = A.fibreAcceptance(val('core'), val('clad'));
+      document.getElementById('fibreout').innerHTML = '<table>' +
+        row('الزاوية الحرجة بين القلب والغلاف', ltr(f(r.criticalAngleDeg, 2) + ' °')) +
+        row('الشرط', esc(r.message)) +
+        '</table>';
+    } catch (e) { fail('fibreout', e); }
+  }
+
+  document.getElementById('btnCrit').addEventListener('click', runCrit);
+  document.getElementById('btnRay').addEventListener('click', runRay);
+  document.getElementById('btnSpeed').addEventListener('click', runSpeed);
+  document.getElementById('btnDepth').addEventListener('click', runDepth);
+  document.getElementById('btnFibre').addEventListener('click', runFibre);
+  document.getElementById('n2').addEventListener('keydown', function (e) { if (e.key === 'Enter') runCrit(); });
+  document.getElementById('inc').addEventListener('keydown', function (e) { if (e.key === 'Enter') runRay(); });
+  document.getElementById('spd').addEventListener('keydown', function (e) { if (e.key === 'Enter') runSpeed(); });
+  document.getElementById('ad').addEventListener('keydown', function (e) { if (e.key === 'Enter') runDepth(); });
+  document.getElementById('clad').addEventListener('keydown', function (e) { if (e.key === 'Enter') runFibre(); });
+
+  runCrit();
+  runRay();
+  runSpeed();
+  runDepth();
+  runFibre();
+}());
+</script>
+</body>
+</html>
