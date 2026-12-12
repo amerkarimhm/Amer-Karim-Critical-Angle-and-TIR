@@ -12,11 +12,12 @@ function close(actual, expected, tolerance, what) {
     `${what}: expected about ${expected}, got ${actual}`);
 }
 
-test('the refractive index from a speed and from a depth', () => {
+test('the refractive index from the speed of light in the medium', () => {
   close(A.indexFromSpeed(2e8), 1.49896, 1e-4, 'two thirds of c');
   close(A.indexFromSpeed(A.C), 1, 1e-12, 'light in vacuum');
-  close(A.indexFromDepth(12, 9), 1.33333, 1e-4, 'water');
-  close(A.indexFromDepth(10, 6.667), 1.4999, 1e-3, 'glass from its apparent depth');
+  close(A.indexFromSpeed(2.25e8), 1.33241, 1e-4, 'water from its speed');
+  // apparent depth belongs to the optics calculator now, so the library carries no depth route
+  assert.equal(A.indexFromDepth, undefined);
 });
 
 test('the critical angle where it exists', () => {
@@ -81,8 +82,6 @@ test('the angle a fibre accepts', () => {
 test('what the tool refuses instead of guessing', () => {
   assert.throws(() => A.indexFromSpeed(0), /أكبر من صفر/);
   assert.throws(() => A.indexFromSpeed(4e8), /أكبر من سرعة الضوء/);
-  assert.throws(() => A.indexFromDepth(9, 12), /أقل من الحقيقي/);
-  assert.throws(() => A.indexFromDepth(9, 9), /أقل من الحقيقي/);
   assert.throws(() => A.criticalAngle(0, 1), /أكبر من صفر/);
   assert.throws(() => A.criticalAngle('abc', 1), /لازم يكون رقم/);
   assert.throws(() => A.refract({ n1: 1.5, n2: 1.0, incidenceDeg: 90 }), /أقل من 90/);
@@ -110,9 +109,15 @@ test('the library on its own with no module around it, and the page wired to it'
   for (const name of used) {
     assert.equal(typeof A[name], 'function', `the page calls A.${name} and the library has no such function`);
   }
-  for (const id of ['critout', 'rayout', 'nouth', 'fibreout']) {
+  for (const id of ['recapout', 'rayout', 'nouth', 'fibreout']) {
     assert.match(page, new RegExp('id="' + id + '"'), `the page has no ${id} box`);
   }
+  // the narrowing Main asked for: the critical angle is a recap that points at the optics calculator,
+  // and the apparent depth route is gone from the page
+  assert.match(page, /https:\/\/amerkarim8\.github\.io\/Amer-Karim-Optics-Calculator\//);
+  assert.doesNotMatch(page, /العمق الظاهري\s*<\/label>/);
+  assert.doesNotMatch(page, /indexFromDepth/);
+  assert.match(page, /id="recapout"/);
   // the unit always travels with its number inside the same left-to-right span
   const cells = [...page.matchAll(/ltr\(f\([^)]*\)( \+ ' [^']*')?\)/g)].map((m) => m[0]);
   assert.ok(cells.length >= 8, 'the page prints too few values');

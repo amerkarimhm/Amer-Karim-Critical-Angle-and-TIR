@@ -1,6 +1,7 @@
-// Amer Karim Critical Angle and Total Internal Reflection - the critical angle of a boundary, whether a ray
-// turns back inside, the refractive index from a speed or from a real and apparent depth, and the angle a
-// ray leaves at (no DOM)
+// Amer Karim Critical Angle and Total Internal Reflection - whether a ray turns back inside, how far it bends,
+// the refractive index from the speed of light in the medium, and the angle a fibre's core accepts. The critical
+// angle itself is computed here because the ray and the fibre need it, but the page only recaps it and points at
+// the optics calculator for the full treatment (no DOM)
 (function (root) {
   'use strict';
 
@@ -28,13 +29,6 @@
     var v = positive(speed, 'السرعة في الوسط');
     if (v > C) throw new Error('السرعة في الوسط ما ينفعش تكون أكبر من سرعة الضوء في الفراغ');
     return C / v;
-  }
-
-  function indexFromDepth(realDepth, apparentDepth) {
-    var r = positive(realDepth, 'العمق الحقيقي');
-    var a = positive(apparentDepth, 'العمق الظاهري');
-    if (a >= r) throw new Error('العمق الظاهري لازم يكون أقل من الحقيقي، وإلا مفيش انكسار للعين');
-    return r / a;
   }
 
   // sin c = n2 / n1, and there is no critical angle when light goes from the less dense medium
@@ -106,7 +100,6 @@
   var api = {
     C: C,
     indexFromSpeed: indexFromSpeed,
-    indexFromDepth: indexFromDepth,
     criticalAngle: criticalAngle,
     refract: refract,
     fibreAcceptance: fibreAcceptance

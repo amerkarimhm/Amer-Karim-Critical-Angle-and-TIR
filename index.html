@@ -39,18 +39,13 @@
 <body>
 <header>
   <h1>الزاوية الحرجة والانعكاس الكلي</h1>
-  <p class="sub">الزاوية الحرجة عند حد فاصل، وهل الشعاع يخرج أم يرتد داخل الوسط، ومعامل الانكسار من السرعة أو من العمق الحقيقي والظاهري، والزاوية التي يقبلها ليف ضوئي. كل رقم على الصفحة يخرج من <code>lib.js</code>، وهو نفس الملف الذي يشغّل الاختبارات.</p>
+  <p class="sub">هل يرتد الشعاع داخل الوسط، وبأي زاوية يخرج وبكم ينحرف، ومعامل انكسار الوسط من سرعة الضوء فيه، والزاوية التي يقبلها ليف ضوئي. الزاوية الحرجة نفسها ملخّص قصير هنا، وحسابها الكامل مع العمق الظاهري في حاسبة البصريات. كل رقم على الصفحة يخرج من <code>lib.js</code>، وهو نفس الملف الذي يشغّل الاختبارات.</p>
 </header>
 <main>
   <section class="card">
-    <h2>١) الزاوية الحرجة</h2>
-    <p class="hint">مثال: من الزجاج <code>1.5</code> إلى الهواء <code>1.0</code>. لو الوسط الأول أقل كثافة ضوئية مفيش زاوية حرجة، والصفحة تقول كده.</p>
-    <div class="row">
-      <div><label for="n1">معامل انكسار الوسط الأول</label><input id="n1" class="ltr" value="1.5" autocomplete="off"></div>
-      <div><label for="n2">معامل انكسار الوسط الثاني</label><input id="n2" class="ltr" value="1.0" autocomplete="off"></div>
-    </div>
-    <button id="btnCrit" type="button">احسب الزاوية الحرجة</button>
-    <div class="out" id="critout"></div>
+    <h2>١) الزاوية الحرجة في سطرين</h2>
+    <p class="hint">الزاوية الحرجة هي أكبر زاوية يسقط بها الشعاع من وسط أكثر كثافة ضوئية إلى أقل، ولسه يخرج. حسابها الكامل، مع العمق الظاهري وانكسار الضوء عند عبور وسط آخر، في <a href="https://amerkarim8.github.io/Amer-Karim-Optics-Calculator/" target="_blank" rel="noopener">حاسبة البصريات</a>.</p>
+    <div class="out" id="recapout"></div>
   </section>
 
   <section class="card">
@@ -66,18 +61,13 @@
   </section>
 
   <section class="card">
-    <h2>٣) معامل الانكسار</h2>
-    <p class="hint">من السرعة داخل الوسط، أو من العمق الحقيقي والعمق الظاهري.</p>
+    <h2>٣) معامل الانكسار من السرعة</h2>
+    <p class="hint">سرعة الضوء داخل الوسط تعطي معامله: <code>n = c / v</code>. مثال: <code>2e8</code> متر لكل ثانية.</p>
     <div class="row">
       <div><label for="spd">السرعة في الوسط (m/s)</label><input id="spd" class="ltr" value="2e8" autocomplete="off"></div>
-      <div><label for="rd">العمق الحقيقي (m)</label><input id="rd" class="ltr" value="12" autocomplete="off"></div>
-    </div>
-    <div class="row">
-      <div><label for="ad">العمق الظاهري (m)</label><input id="ad" class="ltr" value="9" autocomplete="off"></div>
       <div></div>
     </div>
-    <button id="btnSpeed" type="button">من السرعة</button>
-    <button id="btnDepth" type="button" class="ghost">من العمق</button>
+    <button id="btnSpeed" type="button">احسب معامل الانكسار</button>
     <div class="out" id="nouth"></div>
   </section>
 
@@ -92,7 +82,7 @@
     <div class="out" id="fibreout"></div>
   </section>
 </main>
-<footer>Amer Karim — أداة الزاوية الحرجة والانعكاس الكلي للثانوية العامة. سرعة الضوء في الفراغ 299792458 متر لكل ثانية.</footer>
+<footer>Amer Karim — أداة الانعكاس الكلي وليف الضوء للثانوية العامة. سرعة الضوء في الفراغ 299792458 متر لكل ثانية. الزاوية الحرجة والعمق الظاهري بالتفصيل في <a href="https://amerkarim8.github.io/Amer-Karim-Optics-Calculator/" target="_blank" rel="noopener">حاسبة البصريات</a>.</footer>
 <script src="lib.js"></script>
 <script>
 (function () {
@@ -106,19 +96,19 @@
   function val(id) { return document.getElementById(id).value; }
   function f(x, d) { return Number(x).toFixed(d === undefined ? 2 : d); }
 
-  function runCrit() {
+  function drawRecap() {
     try {
-      var c = A.criticalAngle(val('n1'), val('n2'));
-      var head = c.exists
-        ? '<span class="verdict ok">' + esc(c.message) + '</span>'
-        : '<span class="verdict bad">' + esc(c.message) + '</span>';
-      document.getElementById('critout').innerHTML = head + '<table>' +
-        row('الوسط الأول', ltr(f(c.n1, 3))) +
-        row('الوسط الثاني', ltr(f(c.n2, 3))) +
-        row('الزاوية الحرجة', c.exists ? ltr(f(c.angleDeg, 2) + ' °') : 'لا توجد') +
-        row('جيب الزاوية الحرجة', c.exists ? ltr(f(c.sine, 4)) : 'لا يوجد') +
+      var glass = A.criticalAngle(1.5, 1.0);
+      var water = A.criticalAngle(1.333, 1.0);
+      var back = A.criticalAngle(1.0, 1.5);
+      document.getElementById('recapout').innerHTML = '<table>' +
+        row('القانون', ltr('sin c = n2 / n1')) +
+        row('الشرط', 'الضوء خارج من الوسط الأكثر كثافة ضوئية إلى الأقل') +
+        row('زجاج إلى هواء', ltr(f(glass.angleDeg, 2) + ' °')) +
+        row('ماء إلى هواء', ltr(f(water.angleDeg, 2) + ' °')) +
+        row('هواء إلى زجاج', back.exists ? ltr(f(back.angleDeg, 2) + ' °') : 'لا توجد زاوية حرجة') +
         '</table>';
-    } catch (e) { fail('critout', e); }
+    } catch (e) { fail('recapout', e); }
   }
 
   function runRay() {
@@ -147,17 +137,6 @@
     } catch (e) { fail('nouth', e); }
   }
 
-  function runDepth() {
-    try {
-      var n = A.indexFromDepth(val('rd'), val('ad'));
-      document.getElementById('nouth').innerHTML = '<table>' +
-        row('معامل الانكسار من العمق', ltr(f(n, 4))) +
-        row('العمق الحقيقي', ltr(f(val('rd'), 2) + ' m')) +
-        row('العمق الظاهري', ltr(f(val('ad'), 2) + ' m')) +
-        '</table>';
-    } catch (e) { fail('nouth', e); }
-  }
-
   function runFibre() {
     try {
       var r = A.fibreAcceptance(val('core'), val('clad'));
@@ -168,21 +147,16 @@
     } catch (e) { fail('fibreout', e); }
   }
 
-  document.getElementById('btnCrit').addEventListener('click', runCrit);
   document.getElementById('btnRay').addEventListener('click', runRay);
   document.getElementById('btnSpeed').addEventListener('click', runSpeed);
-  document.getElementById('btnDepth').addEventListener('click', runDepth);
   document.getElementById('btnFibre').addEventListener('click', runFibre);
-  document.getElementById('n2').addEventListener('keydown', function (e) { if (e.key === 'Enter') runCrit(); });
   document.getElementById('inc').addEventListener('keydown', function (e) { if (e.key === 'Enter') runRay(); });
   document.getElementById('spd').addEventListener('keydown', function (e) { if (e.key === 'Enter') runSpeed(); });
-  document.getElementById('ad').addEventListener('keydown', function (e) { if (e.key === 'Enter') runDepth(); });
   document.getElementById('clad').addEventListener('keydown', function (e) { if (e.key === 'Enter') runFibre(); });
 
-  runCrit();
+  drawRecap();
   runRay();
   runSpeed();
-  runDepth();
   runFibre();
 }());
 </script>
